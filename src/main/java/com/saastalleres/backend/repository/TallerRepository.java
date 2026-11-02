@@ -3,7 +3,7 @@ package com.saastalleres.backend.repository;
 import com.saastalleres.backend.domain.entity.Taller;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -19,4 +19,7 @@ public interface TallerRepository extends JpaRepository<Taller, Long> {
     boolean existsBySlug(String slug);
 
     boolean existsByCif(String cif);
+
+    List<Taller> findByActivoTrue();
+    List<Taller> findByCiudadIgnoreCaseAndActivoTrue(String ciudad);
 }
