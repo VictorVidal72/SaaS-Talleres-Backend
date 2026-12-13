@@ -67,6 +67,17 @@ public class DataInitializer implements CommandLineRunner {
             usuarioRepository.save(admin);
         }
 
+        if (!usuarioRepository.existsByEmail("superadmin@saastalleres.com")) {
+            Usuario superAdmin = new Usuario();
+            superAdmin.setTaller(null);
+            superAdmin.setNombre("Super Administrador");
+            superAdmin.setEmail("superadmin@saastalleres.com");
+            superAdmin.setPasswordHash(passwordEncoder.encode("Password123!"));
+            superAdmin.setRol("SUPERADMIN");
+            superAdmin.setActivo(true);
+            usuarioRepository.save(superAdmin);
+        }
+
         // 3. Puesto físico de trabajo
         if (puestoRepository.count() == 0) {
             Puesto puesto = new Puesto();
