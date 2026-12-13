@@ -1,6 +1,7 @@
 package com.saastalleres.backend.service;
 
 import com.saastalleres.backend.domain.entity.Usuario;
+import com.saastalleres.backend.dto.auth.AuthMapper;
 import com.saastalleres.backend.dto.auth.AuthResponseDTO;
 import com.saastalleres.backend.dto.auth.LoginRequestDTO;
 import com.saastalleres.backend.repository.UsuarioRepository;
@@ -25,6 +26,7 @@ public class AuthService {
     private final AuthenticationManager authenticationManager;
     private final UsuarioRepository usuarioRepository;
     private final JwtService jwtService;
+    private final AuthMapper authMapper;
 
     @Transactional(readOnly = true)
     public AuthResponseDTO login(LoginRequestDTO request) {
@@ -46,15 +48,7 @@ public class AuthService {
         // 4. Generamos el token JWT firmado que incluye el tallerId en sus claims
         String jwtToken = jwtService.generateToken(userDetails);
 
-        // 5. Construimos y devolvemos la respuesta empaquetada en el DTO inmutable
-        return new AuthResponseDTO(
-                jwtToken,
-                "Bearer",
-                usuario.getId(),
-                usuario.getTaller().getId(),
-                usuario.getEmail(),
-                usuario.getNombre(),
-                usuario.getRol()
-        );
+        // 5. Construimos y devolvemos la respuesta de forma segura usando el mapper
+        return authMapper.toResponse(usuario, jwtToken);
     }
 }
