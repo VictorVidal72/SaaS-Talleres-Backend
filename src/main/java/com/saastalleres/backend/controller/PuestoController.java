@@ -35,7 +35,7 @@ public class PuestoController {
      * Da de alta un nuevo box o elevador en el taller.
      */
     @PostMapping
-    @PreAuthorize("hasRole('SUPERADMIN') or (hasRole('TALLER') and #tallerId == authentication.principal.tallerId)")
+    @PreAuthorize("hasRole('SUPERADMIN') or (hasAnyRole('TALLER', 'ADMIN_TALLER') and #tallerId == authentication.principal.tallerId)")
     public ResponseEntity<PuestoResponseDTO> crearPuesto(
             @PathVariable Long tallerId,
             @Valid @RequestBody PuestoCreateRequestDTO requestDTO) {
@@ -54,7 +54,7 @@ public class PuestoController {
      * Lista toda la infraestructura física del taller (activos e inactivos).
      */
     @GetMapping
-    @PreAuthorize("hasRole('SUPERADMIN') or (hasRole('TALLER') and #tallerId == authentication.principal.tallerId)")
+    @PreAuthorize("hasRole('SUPERADMIN') or (hasAnyRole('TALLER', 'ADMIN_TALLER') and #tallerId == authentication.principal.tallerId)")
     public ResponseEntity<List<PuestoResponseDTO>> listarTodos(@PathVariable Long tallerId) {
         return ResponseEntity.ok(puestoService.listarTodosPorTaller(tallerId));
     }
@@ -63,7 +63,7 @@ public class PuestoController {
      * Lista únicamente los puestos operativos para el motor de disponibilidad y reservas.
      */
     @GetMapping("/activos")
-    @PreAuthorize("hasRole('SUPERADMIN') or (hasRole('TALLER') and #tallerId == authentication.principal.tallerId)")
+    @PreAuthorize("hasRole('SUPERADMIN') or (hasAnyRole('TALLER', 'ADMIN_TALLER') and #tallerId == authentication.principal.tallerId)")
     public ResponseEntity<List<PuestoResponseDTO>> listarActivos(@PathVariable Long tallerId) {
         return ResponseEntity.ok(puestoService.listarActivosPorTaller(tallerId));
     }
@@ -72,7 +72,7 @@ public class PuestoController {
      * Conmuta el estado operativo de un puesto (activo / en mantenimiento).
      */
     @PatchMapping("/{puestoId}/estado")
-    @PreAuthorize("hasRole('SUPERADMIN') or (hasRole('TALLER') and #tallerId == authentication.principal.tallerId)")
+    @PreAuthorize("hasRole('SUPERADMIN') or (hasAnyRole('TALLER', 'ADMIN_TALLER') and #tallerId == authentication.principal.tallerId)")
     public ResponseEntity<PuestoResponseDTO> cambiarEstadoOperativo(
             @PathVariable Long tallerId,
             @PathVariable Long puestoId,
