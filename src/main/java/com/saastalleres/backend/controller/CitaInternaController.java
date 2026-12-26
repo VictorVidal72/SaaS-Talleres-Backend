@@ -32,7 +32,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/v1/talleres/{tallerId}/citas")
 @RequiredArgsConstructor
-@PreAuthorize("hasRole('SUPERADMIN') or (hasRole('TALLER') and #tallerId == authentication.principal.tallerId)")
+@PreAuthorize("hasRole('SUPERADMIN') or (hasAnyRole('TALLER', 'ADMIN_TALLER') and #tallerId == authentication.principal.tallerId)")
 public class CitaInternaController {
 
     private final CitaService citaService;
