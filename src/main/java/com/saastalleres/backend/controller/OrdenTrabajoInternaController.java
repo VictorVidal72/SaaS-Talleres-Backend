@@ -31,7 +31,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/talleres/{tallerId}/ordenes")
 @RequiredArgsConstructor
-@PreAuthorize("hasRole('SUPERADMIN') or (hasRole('TALLER') and #tallerId == authentication.principal.tallerId)")
+@PreAuthorize("hasRole('SUPERADMIN') or (hasAnyRole('TALLER', 'ADMIN_TALLER') and #tallerId == authentication.principal.tallerId)")
 public class OrdenTrabajoInternaController {
 
     private final OrdenTrabajoService ordenTrabajoService;
