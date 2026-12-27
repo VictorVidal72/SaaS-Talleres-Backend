@@ -24,7 +24,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/talleres/{tallerId}/autorizaciones")
 @RequiredArgsConstructor
-@PreAuthorize("hasRole('SUPERADMIN') or (hasRole('TALLER') and #tallerId == authentication.principal.tallerId)")
+@PreAuthorize("hasRole('SUPERADMIN') or (hasAnyRole('TALLER', 'ADMIN_TALLER') and #tallerId == authentication.principal.tallerId)")
 public class AutorizacionOperacionInternaController {
 
     private final AutorizacionOperacionService autorizacionService;
