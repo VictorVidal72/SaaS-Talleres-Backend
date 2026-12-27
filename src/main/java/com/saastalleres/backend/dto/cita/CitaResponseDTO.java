@@ -26,6 +26,7 @@ public record CitaResponseDTO(
         EstadoCita estado,
         String motivoRechazoOPropuesta,
         OrigenCita origen,
-        OffsetDateTime creadoEn
+        OffsetDateTime creadoEn,
+        UUID ordenTrabajoTokenUuid
 ) {
 }

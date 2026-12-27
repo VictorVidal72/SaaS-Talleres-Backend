@@ -22,6 +22,8 @@ import com.saastalleres.backend.repository.VehiculoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.saastalleres.backend.domain.entity.OrdenTrabajo;
+import com.saastalleres.backend.repository.OrdenTrabajoRepository;
 import java.time.ZoneId;
 
 import java.time.LocalDate;
@@ -45,6 +47,7 @@ public class CitaService {
     private final VehiculoRepository vehiculoRepository;
     private final TallerVehiculoRepository tallerVehiculoRepository;
     private final CitaMapper citaMapper;
+    private final OrdenTrabajoRepository ordenTrabajoRepository;
 
     // Estados donde el vehículo ya se encuentra en trámite activo en el taller
     private static final List<EstadoCita> ESTADOS_CITA_ACTIVA = List.of(
@@ -124,7 +127,11 @@ public class CitaService {
         Cita cita = citaRepository.findByTokenUuid(tokenUuid)
                 .orElseThrow(() -> new ResourceNotFoundException("No se encontró ninguna cita con el token proporcionado"));
 
-        return citaMapper.toResponseDTO(cita);
+        UUID ordenTrabajoTokenUuid = ordenTrabajoRepository.findByCitaId(cita.getId())
+                .map(OrdenTrabajo::getTokenUuid)
+                .orElse(null);
+
+        return citaMapper.toResponseDTO(cita, ordenTrabajoTokenUuid);
     }
 
     /**

@@ -9,6 +9,7 @@ import com.saastalleres.backend.domain.enums.OrigenCita;
 import org.springframework.stereotype.Component;
 
 import java.time.OffsetDateTime;
+import java.util.UUID;
 
 /**
  * Mapeador desacoplado entre contratos DTO y la entidad de dominio Cita.
@@ -69,6 +70,10 @@ public class CitaMapper {
      * Maneja de forma segura las referencias opcionales a Puesto para evitar NullPointerException.
      */
     public CitaResponseDTO toResponseDTO(Cita entity) {
+        return toResponseDTO(entity, null);
+    }
+
+    public CitaResponseDTO toResponseDTO(Cita entity, UUID ordenTrabajoTokenUuid) {
         if (entity == null) {
             return null;
         }
@@ -95,7 +100,8 @@ public class CitaMapper {
                 entity.getEstado(),
                 entity.getMotivoRechazoOPropuesta(),
                 entity.getOrigen(),
-                entity.getCreadoEn()
+                entity.getCreadoEn(),
+                ordenTrabajoTokenUuid
         );
     }
 }
