@@ -34,6 +34,7 @@ public class AutorizacionOperacionService {
     private final OrdenTrabajoRepository ordenTrabajoRepository;
     private final TallerRepository tallerRepository;
     private final AutorizacionOperacionMapper autorizacionMapper;
+    private final NotificacionEmailService notificacionEmailService;
 
     /**
      * Caso de uso: El taller crea una solicitud de autorización por un sobrecoste imprevisto (RF-12).
@@ -54,9 +55,19 @@ public class AutorizacionOperacionService {
             throw new BusinessRuleException("No se pueden solicitar autorizaciones para una orden de trabajo ya entregada");
         }
 
-        // 4. Mapear, persistir en estado PENDIENTE con su token_uuid generado y devolver DTO
+        // 4. Mapear, persistir en estado PENDIENTE con su token_uuid generado y notificar por correo
         AutorizacionOperacion nuevaAutorizacion = autorizacionMapper.toEntity(dto, taller, orden);
         AutorizacionOperacion autorizacionGuardada = autorizacionRepository.save(nuevaAutorizacion);
+
+        String emailCliente = orden.getCita() != null ? orden.getCita().getEmailCliente() : null;
+        String matricula = orden.getVehiculo() != null ? orden.getVehiculo().getMatricula() : "";
+        notificacionEmailService.enviarAutorizacionSolicitada(
+                emailCliente,
+                matricula,
+                autorizacionGuardada.getDescripcion(),
+                autorizacionGuardada.getCosteExtra(),
+                autorizacionGuardada.getTokenUuid()
+        );
 
         return autorizacionMapper.toResponseDTO(autorizacionGuardada);
     }

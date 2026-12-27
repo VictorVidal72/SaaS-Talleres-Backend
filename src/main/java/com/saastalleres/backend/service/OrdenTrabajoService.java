@@ -1,4 +1,5 @@
 package com.saastalleres.backend.service;
+
 import com.saastalleres.backend.domain.entity.Cita;
 import com.saastalleres.backend.domain.entity.OrdenTrabajo;
 import com.saastalleres.backend.domain.entity.Taller;
@@ -37,6 +38,7 @@ public class OrdenTrabajoService {
     private final VehiculoRepository vehiculoRepository;
     private final CitaRepository citaRepository;
     private final OrdenTrabajoMapper ordenTrabajoMapper;
+    private final NotificacionEmailService notificacionEmailService;
 
     // =========================================================================
     // 1. RECEPCIÓN Y APERTURA DE ORDEN (CHECK-IN)
@@ -96,6 +98,7 @@ public class OrdenTrabajoService {
             throw new BusinessRuleException("No se puede modificar una orden de trabajo que ya ha sido entregada");
         }
 
+        EstadoOrdenTrabajo estadoAnterior = orden.getEstado();
         orden.setEstado(dto.nuevoEstado());
 
         if (dto.diagnostico() != null && !dto.diagnostico().isBlank()) {
@@ -107,6 +110,22 @@ public class OrdenTrabajoService {
         }
 
         OrdenTrabajo ordenActualizada = ordenTrabajoRepository.save(orden);
+
+        if (estadoAnterior != EstadoOrdenTrabajo.LISTO_PARA_ENTREGA
+                && dto.nuevoEstado() == EstadoOrdenTrabajo.LISTO_PARA_ENTREGA) {
+            String emailCliente = ordenActualizada.getCita() != null
+                    ? ordenActualizada.getCita().getEmailCliente()
+                    : null;
+            String matricula = ordenActualizada.getVehiculo() != null
+                    ? ordenActualizada.getVehiculo().getMatricula()
+                    : "";
+            notificacionEmailService.enviarOrdenListaParaEntrega(
+                    emailCliente,
+                    matricula,
+                    ordenActualizada.getTokenUuid()
+            );
+        }
+
         return ordenTrabajoMapper.toResponseDTO(ordenActualizada);
     }
 
