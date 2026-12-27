@@ -171,7 +171,8 @@ class CitaServiceTest {
                     "600111222",
                     OffsetDateTime.now(ZONA_HORARIA).plusDays(2),
                     TipoServicio.ESTANDAR,
-                    "Ruido al frenar"
+                    "Ruido al frenar",
+                    "test@ejemplo.com"
             );
         }
 

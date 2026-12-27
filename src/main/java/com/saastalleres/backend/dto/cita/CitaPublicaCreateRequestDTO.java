@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Email;
 
 import java.time.OffsetDateTime;
 
@@ -36,5 +37,10 @@ public record CitaPublicaCreateRequestDTO(
 
         @NotBlank(message = "El motivo de la cita es obligatorio")
         @Size(max = 1000, message = "El motivo no puede exceder los 1000 caracteres")
-        String motivo
+        String motivo,
+
+        @NotBlank(message = "El correo electrónico es obligatorio")
+        @Email(message = "El correo electrónico no tiene un formato válido")
+        @Size(max = 180, message = "El correo no puede exceder los 180 caracteres")
+        String emailCliente
 ) {}

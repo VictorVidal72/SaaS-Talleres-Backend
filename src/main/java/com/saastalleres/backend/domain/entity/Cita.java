@@ -73,4 +73,7 @@ public class Cita extends BaseEntity {
     @Column(name = "origen", nullable = false, length = 20)
     @Builder.Default
     private OrigenCita origen = OrigenCita.WEB;
+
+    @Column(name = "email_cliente", length = 180)
+    private String emailCliente;
 }

@@ -27,6 +27,9 @@ public class CitaMapper {
         }
 
         OffsetDateTime fechaFinCalculada = dto.tipoServicio().calcularFin(dto.fechaInicio());
+        String emailNormalizado = dto.emailCliente() != null
+                ? dto.emailCliente().trim().toLowerCase()
+                : null;
 
         return Cita.builder()
                 .taller(taller)
@@ -38,6 +41,7 @@ public class CitaMapper {
                 .motivo(dto.motivo())
                 .estado(EstadoCita.PENDIENTE_CONFIRMACION)
                 .origen(OrigenCita.WEB)
+                .emailCliente(emailNormalizado)
                 .build();
     }
 
